@@ -2,44 +2,33 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Role;
 
 class UserSeeder extends Seeder
 {
+    // Hanya untuk demo tes, jangan dipakai di production
     private const PASSWORD = 'password';
-
-    private const USERS = [
-        [
-            'username' => 'superadmin',
-            'name'     => 'Super Admin',
-            'role'     => 'super_admin',
-        ],
-        [
-            'username' => 'admin',
-            'name'     => 'Admin',
-            'role'     => 'admin',
-        ],
-        [
-            'username' => 'owner',
-            'name'     => 'Owner',
-            'role'     => 'owner',
-        ],
-    ];
 
     public function run(): void
     {
-        foreach (self::USERS as $item) {
+        foreach (UserRole::cases() as $role) {
+            Role::findOrCreate($role->value, 'web');
+
+            $username = str_replace('_', '', $role->value); // super_admin -> superadmin
+
             $user = User::updateOrCreate(
-                ['username' => $item['username']],
+                ['username' => $username],
                 [
-                    'name'     => $item['name'],
-                    'email'    => $item['username'] . '@email.com',
-                    'password' => self::PASSWORD
+                    'name'     => $role->getLabel(),
+                    'email'    => "{$username}@email.com",
+                    'password' => self::PASSWORD, // di-hash oleh cast
                 ],
             );
 
-            $user->syncRoles($item['role']);
+            $user->syncRoles($role->value);
         }
     }
 }
