@@ -56,7 +56,7 @@ class UserForm
                     ->confirmed()
                     ->revealable()
                     ->autocomplete('new-password')
-                    ->dehydrated(fn($state) => !empty($state)),
+                    ->dehydrated(fn(?string $state): bool => filled($state)),
 
                 TextInput::make('password_confirmation')
                     ->label('Password Confirmation')
@@ -64,7 +64,7 @@ class UserForm
                     ->password()
                     ->minLength(6)
                     ->revealable()
-                    ->dehydrated(fn($state) => !empty($state)),
+                    ->dehydrated(false),
 
                 Select::make('roles')
                     ->label('Roles')
