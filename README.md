@@ -9,8 +9,8 @@
 ## Setup
 
 ```bash
-git clone https://github.com/riki-david/filament-admin-starter.git my-project
-cd my-project
+git clone <url-repository> <nama-folder>
+cd <nama-folder>
 
 composer install
 npm ci && npm run build
