@@ -7,7 +7,7 @@ if (! function_exists('appSettings')) {
     {
         static $settings = null;
 
-        $settings ??= AppSetting::firstOrCreate(['id' => 1]);
+        $settings ??= AppSetting::query()->find(1) ?? new AppSetting();
 
         if ($key === null) {
             return $settings;
